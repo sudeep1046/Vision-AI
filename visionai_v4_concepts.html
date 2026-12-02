@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAI Sentinel v4 Concepts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0E0E12;
+            --glass: rgba(255, 255, 255, 0.03);
+            --cyan: #00D1FF;
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: var(--font-main);
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            gap: 100px;
+        }
+
+        .concept-header {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .concept-header h1 {
+            font-size: 3rem;
+            font-weight: 200;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .concept-header p {
+            opacity: 0.5;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* CONCEPT SECTION */
+        .page-concept {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 100px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: fit-content;
+        }
+
+        /* SIDEBAR INTERFACE STRUCTURE */
+        .interface-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 280px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel h3 {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 3px;
+        }
+
+        /* VARIATION 1: APPLE STUDIO (THE OPAQUE LIGHT) */
+        .studio-light-env {
+            position: relative;
+            background: #000;
+            border-radius: 60px;
+            padding: 20px; /* Physical Bezel Space */
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8);
+        }
+
+        .v1-bezel {
+            position: absolute;
+            inset: 0;
+            border: 45px solid #FFFFFF; /* THICK, OPAQUE, WHITE */
+            border-radius: 60px;
+            box-shadow: 
+                0 0 80px rgba(255,255,255,1), 
+                inset 0 0 10px rgba(0,0,0,0.1);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .video-content {
+            aspect-ratio: 16/10;
+            width: 100%;
+            background: #111;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        /* VARIATION 2: CYBER NEON (THE HOLOGRAPHIC LIGHT) */
+        .v2-bezel {
+            position: absolute;
+            inset: 0;
+            border: 4px solid var(--cyan);
+            border-radius: 60px;
+            box-shadow: 
+                0 0 40px var(--cyan), 
+                inset 0 0 50px var(--cyan);
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .scanlines {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0,209,255,0.05) 50%, transparent 50%);
+            background-size: 100% 4px;
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        /* VARIATION 3: OBSIDIAN PRO (THE INVISIBLE LIGHT) */
+        .v3-bezel {
+            position: absolute;
+            inset: 0;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 60px;
+            z-index: 10;
+            background: radial-gradient(circle at center, transparent 70%, rgba(255,255,255,0.5) 100%);
+            filter: blur(20px);
+        }
+
+        /* UI ELEMENTS */
+        .transcript-line {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .transcript-line.ai {
+            color: var(--cyan);
+        }
+
+        .mic-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 100px;
+            background: white;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 1100px) {
+            .interface-grid {
+                grid-template-columns: 1fr;
+            }
+            .panel { height: auto; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="concept-header">
+            <div class="badge">Atmik Project</div>
+            <h1>Sentinel v4 Design</h1>
+            <p>Three premium hardware-inspired visions for the future of AI vision interaction. No generic frames—only high-fidelity, high-impact light.</p>
+        </div>
+
+        <!-- CONCEPT 1 -->
+        <section class="page-concept">
+            <div class="badge" style="background:#FFF; color:#000;">Concept 1: The Apple Studio</div>
+            <div class="interface-grid">
+                <div class="panel">
+                    <h3>Persona Link</h3>
+                    <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+                        <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:15px; border:1px solid rgba(255,255,255,0.1); font-size:12px;">👤 General Assistant</div>
+                        <div style="opacity:0.3; padding:12px; font-size:12px;">🥗 Fitness Coach</div>
+                        <div style="opacity:0.3; padding:12px; font-size:12px;">🍳 Gourmet Chef</div>
+                    </div>
+                </div>
+                
+                <div class="studio-light-env">
+                    <div class="v1-bezel"></div>
+                    <div class="video-content">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=1000" class="video-placeholder">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Neural Transcript</h3>
+                    <div style="margin-top:10px;">
+                        <div class="transcript-line user">"How is my lighting environment?"</div>
+                        <div class="transcript-line ai">"Neural link active. I can see you clearly through the studio frame."</div>
+                    </div>
+                    <div class="mic-button">🎤</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPT 2 -->
+        <section class="page-concept">
+            <div class="badge" style="background:var(--cyan); color:#000;">Concept 2: Cyber Neon</div>
+            <div class="interface-grid">
+                <div class="panel">
+                    <h3>System Stats</h3>
+                    <div style="margin-top:20px; font-family:var(--font-mono); font-size:10px; color:var(--cyan);">
+                        FPS: 30.0<br/>LATENCY: 140ms<br/>LOAD: 14%
+                    </div>
+                </div>
+                
+                <div class="studio-light-env" style="background:transparent; border-radius:60px; padding:0;">
+                    <div class="v2-bezel"></div>
+                    <div class="scanlines"></div>
+                    <div class="video-content" style="border: 1px solid var(--cyan); border-radius:60px;">
+                         <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1000" class="video-placeholder" style="filter:grayscale(1) contrast(1.2) brightness(0.8);">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Neural Stream</h3>
+                    <div style="flex:1; display:flex; align-items:flex-end;">
+                        <div style="height:40px; width:100%; display:flex; gap:2px;">
+                           <div style="flex:1; background:var(--cyan); opacity:0.8; height:40%;"></div>
+                           <div style="flex:1; background:var(--cyan); opacity:0.8; height:80%;"></div>
+                           <div style="flex:1; background:var(--cyan); opacity:0.8; height:20%;"></div>
+                           <div style="flex:1; background:var(--cyan); opacity:0.8; height:60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPT 3 -->
+        <section class="page-concept">
+            <div class="badge">Concept 3: Obsidian Pro</div>
+            <div style="position:relative; width:100%; display:flex; justify-content:center;">
+                <div class="studio-light-env" style="width:70%; border-radius:100px; padding:15px; background:linear-gradient(145deg, #1A1A22, #0E0E12);">
+                    <div class="v3-bezel" style="border-radius:100px;"></div>
+                    <div class="video-content" style="border-radius:85px; aspect-ratio:2.2;">
+                         <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=1000" class="video-placeholder" style="filter: brightness(0.4);">
+                         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+                             <div class="badge" style="background:rgba(0,0,0,0.8); border:1px solid rgba(255,255,255,0.1);">Establishing Secure Handshake...</div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

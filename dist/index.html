@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── SEO ──────────────────────────────────────────────────── -->
+  <title>VisionAI Sentinel — Real-Time AI Vision Companion</title>
+  <meta name="description" content="VisionAI Sentinel is a next-generation real-time visual AI companion powered by Gemini 2.5. See, hear, and respond with intelligence.">
+  <meta name="keywords" content="AI vision, real-time AI, Gemini 2.5, visual intelligence, AI companion, camera AI">
+  <meta name="author" content="VisionAI Sentinel">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://visionai-sentinel.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://visionai-sentinel.vercel.app/">
+  <meta property="og:title"       content="VisionAI Sentinel — Real-Time AI Vision">
+  <meta property="og:description" content="Your AI sees what you see. Real-time visual intelligence powered by Gemini 2.5 Live.">
+  <meta property="og:image"       content="https://visionai-sentinel.vercel.app/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="VisionAI Sentinel">
+  <meta name="twitter:description" content="Real-time AI vision companion powered by Gemini 2.5 Live.">
+  <meta name="twitter:image"       content="https://visionai-sentinel.vercel.app/og-image.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VisionAI Sentinel",
+    "description": "Real-time AI vision companion powered by Gemini 2.5 Live",
+    "applicationCategory": "AI Tool",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- ── Fonts ─────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ── Tailwind ──────────────────────────────────────────────── -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0; padding: 0; overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+
+    .glass-panel {
+      background: rgba(18, 18, 26, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .camera-shadow {
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.6);
+    }
+
+    /* ── Apple-style viewport edge lighting ──────────────────── */
+    .edge-light {
+      pointer-events: none; position: fixed; inset: 0; z-index: 9999;
+      background:
+        linear-gradient(90deg,  rgba(0,209,255,0.15) 0%, transparent 18%) top    left  / 100% 2px no-repeat,
+        linear-gradient(270deg, rgba(0,209,255,0.15) 0%, transparent 18%) top    right / 100% 2px no-repeat,
+        linear-gradient(180deg, rgba(0,209,255,0.10) 0%, transparent 20%) top    left  / 2px 100% no-repeat,
+        linear-gradient(0deg,   rgba(0,209,255,0.10) 0%, transparent 20%) bottom left  / 2px 100% no-repeat,
+        linear-gradient(270deg, rgba(168,85,247,0.12) 0%, transparent 18%) bottom right / 100% 2px no-repeat,
+        linear-gradient(90deg,  rgba(168,85,247,0.12) 0%, transparent 18%) bottom left  / 100% 2px no-repeat,
+        linear-gradient(0deg,   rgba(168,85,247,0.08) 0%, transparent 20%) top    right / 2px 100% no-repeat,
+        linear-gradient(180deg, rgba(168,85,247,0.08) 0%, transparent 20%) bottom right / 2px 100% no-repeat;
+      animation: edgePulse 4s ease-in-out infinite;
+    }
+    .edge-light.active {
+      background:
+        linear-gradient(90deg,  rgba(0,209,255,0.50) 0%, transparent 22%) top    left  / 100% 2px no-repeat,
+        linear-gradient(270deg, rgba(0,209,255,0.50) 0%, transparent 22%) top    right / 100% 2px no-repeat,
+        linear-gradient(180deg, rgba(0,209,255,0.32) 0%, transparent 25%) top    left  / 2px 100% no-repeat,
+        linear-gradient(0deg,   rgba(0,209,255,0.32) 0%, transparent 25%) bottom left  / 2px 100% no-repeat,
+        linear-gradient(270deg, rgba(0,209,255,0.38) 0%, transparent 22%) bottom right / 100% 2px no-repeat,
+        linear-gradient(90deg,  rgba(0,209,255,0.38) 0%, transparent 22%) bottom left  / 100% 2px no-repeat,
+        linear-gradient(0deg,   rgba(0,209,255,0.28) 0%, transparent 25%) top    right / 2px 100% no-repeat,
+        linear-gradient(180deg, rgba(0,209,255,0.28) 0%, transparent 25%) bottom right / 2px 100% no-repeat;
+      animation: edgePulse 2s ease-in-out infinite;
+    }
+    .edge-light.speaking {
+      background:
+        linear-gradient(90deg,  rgba(255,255,255,0.65) 0%, transparent 25%) top    left  / 100% 2px no-repeat,
+        linear-gradient(270deg, rgba(255,255,255,0.65) 0%, transparent 25%) top    right / 100% 2px no-repeat,
+        linear-gradient(180deg, rgba(255,240,180,0.50) 0%, transparent 28%) top    left  / 2px 100% no-repeat,
+        linear-gradient(0deg,   rgba(255,240,180,0.50) 0%, transparent 28%) bottom left  / 2px 100% no-repeat,
+        linear-gradient(270deg, rgba(255,255,255,0.55) 0%, transparent 25%) bottom right / 100% 2px no-repeat,
+        linear-gradient(90deg,  rgba(255,255,255,0.55) 0%, transparent 25%) bottom left  / 100% 2px no-repeat,
+        linear-gradient(0deg,   rgba(255,240,180,0.45) 0%, transparent 28%) top    right / 2px 100% no-repeat,
+        linear-gradient(180deg, rgba(255,240,180,0.45) 0%, transparent 28%) bottom right / 2px 100% no-repeat;
+      animation: edgePulse 1s ease-in-out infinite;
+    }
+    @keyframes edgePulse {
+      0%,100% { opacity: 0.6; }
+      50%      { opacity: 1;   }
+    }
+
+    /* Transcript */
+    .transcript-panel { font-family: 'JetBrains Mono', monospace; }
+    .transcript-entry { opacity:0; animation: fadeSlideIn 0.35s ease forwards; }
+    @keyframes fadeSlideIn {
+      from { opacity:0; transform: translateY(6px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* Volume slider */
+    input[type=range].vol-slider {
+      -webkit-appearance:none; appearance:none;
+      height:3px; border-radius:99px;
+      background: rgba(255,255,255,0.08); outline:none; cursor:pointer;
+    }
+    input[type=range].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance:none; width:11px; height:11px; border-radius:50%;
+      background:#fff; cursor:pointer; box-shadow:0 0 5px rgba(255,255,255,0.4);
+    }
+
+    /* Mobile tap highlight suppression */
+    button { -webkit-tap-highlight-color: transparent; }
+  </style>
+
+  <!-- ── Import map: add firebase ──────────────────────────────── -->
+
+  <link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "react":             "https://esm.sh/react@^19.2.4",
+      "react-dom/":        "https://esm.sh/react-dom@^19.2.4/",
+      "react/":            "https://esm.sh/react@^19.2.4/",
+      "recharts":          "https://esm.sh/recharts@^3.7.0",
+      "@google/genai":     "https://esm.sh/@google/genai@^1.41.0",
+      "framer-motion":     "https://esm.sh/framer-motion@^12.34.0",
+      "lucide-react":      "https://esm.sh/lucide-react@^0.564.0",
+      "firebase/app":      "https://esm.sh/firebase@^10.12.0/app",
+      "firebase/auth":     "https://esm.sh/firebase@^10.12.0/auth",
+      "firebase/firestore":"https://esm.sh/firebase@^10.12.0/firestore"
+    }
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-C-_7RwsO.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
